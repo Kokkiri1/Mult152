@@ -2,8 +2,14 @@ using UnityEngine;
 
 public class GrabObject : MonoBehaviour
 {
+    [Header("Item Information")]
+    public string itemName = "New Item";
+
     [Header("Object weight")]
     public float weight = 10f;
+
+    [Header("Attack Settings")]
+    public bool canBeThrown = false;
 
     [HideInInspector]
 

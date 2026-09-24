@@ -7,9 +7,18 @@ public class PlayerGrab : MonoBehaviour
 
    public Transform holdPoint;
 
+   private GameObject heldObject;
+
+   public string carriedItemName = "Nothing";
+
+   [HideInInspector]
+
    public float carriedWeight =0f;
 
-   private GameObject heldObject;
+    public GameObject HeldObject
+    {
+        get { return heldObject;}
+    }
 
    void Update()
    {
@@ -39,7 +48,9 @@ public class PlayerGrab : MonoBehaviour
                 heldObject = col.gameObject;
 
                 GrabObject grabData = heldObject.GetComponent<GrabObject>();
+                carriedItemName = grabObject.itemName;
                 carriedWeight = grabData.weight;
+
 
                 Rigidbody rb = heldObject.GetComponent<Rigidbody>();
 
@@ -65,8 +76,20 @@ public class PlayerGrab : MonoBehaviour
         {
             rb.isKinematic = false;
         }
+        heldObject = null;
+        carriedItemName = "Nothing";
         carriedWeight = 0f;
+    }
+    public void ReleaseHeldObject()
+    {
+        if (heldObject == null) return;
+
+        heldObject.transform.SetParent(null);
+
+        carriedItemName = "Nothing";
+        carriedWeight = 0;
+
         heldObject = null;
     }
-    }
+}
 
