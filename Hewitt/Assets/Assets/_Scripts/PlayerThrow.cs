@@ -9,37 +9,42 @@ public class PlayerThrow : MonoBehaviour
 
     public float throwForce = 20f;
 
-    void Updte()
-    
+    void Update()
     {
-      if (throwAction.action.triggered)
-      {
-        ThrowObject();
-      } 
+        if (throwAction.action.triggered)
+        {
+            ThrowObject();
+        }
     }
 
     void ThrowObject()
     {
-        if (playerGrab.HeldObject == null) return;
+        if (playerGrab.HeldObject == null)
+        {
+            Debug.Log("No Object Held!");
+            return;
+        }
 
         GrabObject item = playerGrab.HeldObject.GetComponent<GrabObject>();
 
-        if (!item.canBeThrown) return;
+        if (!item.canBeThrown)
+        {
+            Debug.Log(item.itemName + " cannot be thrown.");
+            return;
+        }
 
         Rigidbody rb = playerGrab.HeldObject.GetComponent<Rigidbody>();
 
+        if(rb == null)
+        {
+            Debug.Log("Help Object is missing Rigidbody!");
+            return;
+        }
+
         playerGrab.ReleaseHeldObject();
 
-        if (rb = null) return;
-
         rb.isKinematic = false;
-
-        Vector3 throwDirection;
-
-        throwDirection = transform.forward;
-
-        rb.AddForce(throwDirection * throwForce, ForceMode.Impulse);
+        rb.AddForce(transform.forward * throwForce, ForceMode.Impulse);
     }
-
 }
 

@@ -2,20 +2,19 @@ using UnityEngine;
 
 public class GrabObject : MonoBehaviour
 {
-    [Header("Item Information")]
+    [Header("Item Infromation")]
     public string itemName = "New Item";
-
-    [Header("Object weight")]
+    
+    [Header("Object Weight")]
     public float weight = 10f;
 
     [Header("Attack Settings")]
     public bool canBeThrown = false;
-
+    
     [HideInInspector]
-
     public bool playerInRange = false;
 
-    private void onTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
@@ -31,5 +30,5 @@ public class GrabObject : MonoBehaviour
             playerInRange = false;
             Debug.Log("Player Dropped Object");
         }
-    } 
+    }
 }

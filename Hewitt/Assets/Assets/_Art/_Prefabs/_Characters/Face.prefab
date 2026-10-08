@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 5120148497516463180}
   - component: {fileID: 2473017239417320466}
   - component: {fileID: 3028579746248808019}
-  - component: {fileID: -8196559959834466733}
+  - component: {fileID: -301871279663685015}
+  - component: {fileID: -6220085348572127106}
   m_Layer: 0
   m_Name: Face
   m_TagString: Enemy
@@ -115,7 +116,7 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &-8196559959834466733
+--- !u!114 &-301871279663685015
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -124,8 +125,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 3407910041376674050}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 65c5bb6ba463214478c035c89205a975, type: 3}
+  m_Script: {fileID: 11500000, guid: 5aab38ba88521fb4998a60b20ed702c2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SimpleStats
-  health: 100
-  moveSpeed: 3
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  health: 50
+--- !u!114 &-6220085348572127106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3407910041376674050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf3e4da7c769963429b03ad331ff5b95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTarget
