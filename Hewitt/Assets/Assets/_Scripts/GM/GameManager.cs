@@ -6,7 +6,7 @@ public class GameManager : MonoBehaviour
     [Header("GM Settings")]
     public static GameManager Instance;
     public GameObject loseScreen;
-    
+
     private void Awake()
     {
         Instance = this;
@@ -24,15 +24,15 @@ public class GameManager : MonoBehaviour
 
     public void Restart()
     {
-        Time.timeScale =1f;
+        Time.timeScale = 1f;
 
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void QuitGame()
     {
-#if Unity_EDITOR
-        unityEditor.EditorApplication.isPlaying = false;
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
 #else
         Application.Quit();
 #endif

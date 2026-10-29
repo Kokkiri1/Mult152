@@ -15,6 +15,7 @@ public class TargetUI : MonoBehaviour
     {
         UpdateTargetUI();
     }
+
     void UpdateTargetUI()
     {
         if (playerTargeting.CurrentTarget == null)
@@ -26,11 +27,10 @@ public class TargetUI : MonoBehaviour
         targetPanel.SetActive(true);
 
         EnemyTarget target = playerTargeting.CurrentTarget;
-        EnemyHealth targetHealth = target.GetComponent<EnemyHealth>();
+        EnemyHealth tHealth = target.GetComponent<EnemyHealth>();
         targetNameText.text = target.name;
-        targetHealthBar.maxValue = targetHealth.maxHealth;
-        targetHealthBar.value = targetHealth.health;
-        targetHealthText.tag = targetHealth.health + " / " + targetHealth.maxHealth;
+        targetHealthBar.maxValue = tHealth.maxHealth;
+        targetHealthBar.value = tHealth.health;
+        targetHealthText.text = tHealth.health + " / " + tHealth.maxHealth;
     }
-
 }

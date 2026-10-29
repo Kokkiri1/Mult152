@@ -4,25 +4,28 @@ using TMPro;
 
 public class CarryUI : MonoBehaviour
 {
-  public PlayerGrab playerGrab;
+    public PlayerGrab playerGrab;
 
-  public TextMeshProUGUI carryInfoText;
+    public TextMeshProUGUI carryInfoText;
 
-  public TextMeshProUGUI targetInfoText;
+    public TextMeshProUGUI targetInfoText;
 
-  public PlayerJump playerJump;
+    public PlayerJump playerJump;
 
-  public PlayerTargeting targeting;
-  string targetName = "None";
+    public PlayerTargeting targeting;
 
-  void Update()
-  {
-    if (targeting.CurrentTarget != null)
+    string targetName = "None";
+
+    void Update()
     {
-      targetName = targeting.CurrentTarget.name;
-    }
-    carryInfoText.text = "Carrying: " + playerGrab.carriedItemName + "\nWeight " + playerGrab.carriedWeight + "\nJump Force" + playerJump.CurrentJumpForce.ToString("F1");
+        if (targeting.CurrentTarget != null)
+        {
+            targetName = targeting.CurrentTarget.name;
+        }
 
-    targetInfoText.text = "Target: " + targetName;
-  }
+        carryInfoText.text = "Carrying: " + playerGrab.carriedItemName + 
+        "\nWeight: " + playerGrab.carriedWeight + "\nJump Force: " + playerJump.CurrentJumpForce.ToString("F1");
+
+        targetInfoText.text = "Target: " + targetName;
+    }
 }
