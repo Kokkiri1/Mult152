@@ -8,6 +8,8 @@ public class PlayerMovement : MonoBehaviour
 
     public PlayerTargeting targeting;
 
+    [SerializeField] private Transform moveReference;
+
     void Update()
     {
         Vector2 move = moveAction.action.ReadValue<Vector2>();
@@ -15,20 +17,48 @@ public class PlayerMovement : MonoBehaviour
         float horizontal = move.x;
         float vertical = move.y;
 
-        Vector3 movement = new Vector3(horizontal, 0f, vertical);
+        Vector3 forward;
+        Vector3 right;
 
-        transform.Translate(movement * moveSpeed * Time.deltaTime);
-        //Debug.Log("Move: " + move + "| Player Position: " + transform.position);
+        if (targeting != null && targeting.IsLockedOn && targeting.LockedTarget != null)
+        {
+            forward = transform.forward;
+            right = transform.right;
+        }
+        else
+        {
+            forward = moveReference.forward;
+            right = moveReference.right;
+        }
 
-        if (targeting.IsLockedOn && targeting.LockedTarget != null)
+        forward.y = 0f;
+        right.y = 0f;
+
+        forward.Normalize();
+        right.Normalize();
+
+        Vector3 movement = forward * vertical + right * horizontal;
+        transform.position += movement * moveSpeed * Time.deltaTime;
+
+        if (targeting != null && targeting.IsLockedOn && targeting.LockedTarget != null)
         {
             Vector3 direction = targeting.LockedTarget.transform.position - transform.position;
-            
-            direction.y = 0;
 
-            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            direction.y = 0f;
 
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 8f * Time.deltaTime);
+            if (direction.sqrMagnitude > 0.01f)
+            {
+                Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 8f * Time.deltaTime);
+            }
+        }
+
+        else if (movement.sqrMagnitude > 0.01f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(movement);
+
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 10f * Time.deltaTime);
         }
     }
 }
